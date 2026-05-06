@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Lost & Found Management</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== Home Page Hero ===== */
+        .home-hero {
+            min-height: calc(100vh - 68px);
+            background: linear-gradient(135deg, #fce4ec 0%, #fff9c4 50%, #e6ee9c 100%);
+            display: flex;
+            align-items: center;
+            padding: 3rem 5%;
+            gap: 2rem;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 520px;
+        }
+
+        .hero-left h1 {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .hero-left h1 span {
+            color: #2e7d32;
+        }
+
+        .hero-left p {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 420px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 260px;
+        }
+
+        .hero-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            color: #fff;
+        }
+
+        .hero-btn.lost-btn {
+            background: linear-gradient(135deg, #d32f2f, #c62828);
+        }
+
+        .hero-btn.found-btn {
+            background: linear-gradient(135deg, #43a047, #2e7d32);
+        }
+
+
+
+        .hero-btn .btn-emoji {
+            font-size: 1.3rem;
+        }
+
+        /* Right side — image collage */
+        .hero-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 480px;
+            width: 100%;
+            transform: rotate(-3deg);
+        }
+
+        .collage-item {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s;
+        }
+
+        .collage-item:hover {
+            transform: scale(1.05);
+        }
+
+        .collage-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .collage-item:nth-child(1) {
+            grid-column: 1 / 3;
+        }
+
+        .collage-item:nth-child(1) img {
+            height: 200px;
+        }
+
+        .collage-item:nth-child(2) img {
+            height: 200px;
+        }
+
+        .collage-item:nth-child(3) img {
+            height: 160px;
+        }
+
+        .collage-item:nth-child(4) {
+            grid-column: 2 / 4;
+        }
+
+        .collage-item:nth-child(4) img {
+            height: 160px;
+        }
+
+        @media (max-width: 768px) {
+            .home-hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 5%;
+            }
+
+            .hero-left {
+                max-width: 100%;
+            }
+
+            .hero-left p {
+                max-width: 100%;
+            }
+
+            .hero-buttons {
+                max-width: 100%;
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .hero-right {
+                min-height: 280px;
+            }
+
+            .collage-grid {
+                max-width: 340px;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-left" style="display:flex; align-items:center; gap:16px;">
+            <a href="index.html" class="brand">
+                <img src="assets/images/logo.png" alt="FindIt Logo" style="height:40px; width:auto;" />
+            </a>
+            <ul class="nav-links" id="navLinks"
+                style="display:flex; gap:12px; align-items:center; margin:0; padding:0; list-style:none;">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="search.php?type=lost">Lost</a></li>
+                <li><a href="report-lost.php">Report Lost</a></li>
+                <li><a href="search.php?type=found">Found</a></li>
+                <li><a href="report-found.php">Report Found</a></li>
+            </ul>
+        </div>
+        <div class="nav-right" style="display:flex; align-items:center; gap:12px;">
+            <a href="admin_login.php" class="btn btn-secondary" style="padding:0.3rem 1rem; border-color: #64748b; color: #64748b;">Admin</a>
+            <a href="login.php" class="btn btn-secondary" style="padding:0.3rem 1rem;">Login</a>
+            <a href="register.php" class="btn btn-primary" style="padding:0.3rem 1rem;">Register</a>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="home-hero">
+
+            <!-- Left Content -->
+            <div class="hero-left">
+                <h1>Find &amp;<br>Recover<br><span>With Ease</span></h1>
+                <p>Experience effortless recovery with our dedicated lost and found service.</p>
+
+                <div class="hero-buttons">
+                    <a href="search.php?type=lost" class="hero-btn lost-btn">
+                        Lost
+                    </a>
+                    <a href="search.php?type=found" class="hero-btn found-btn">
+                        Found
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Right Image Collage -->
+            <div class="hero-right">
+                <div class="collage-grid">
+                    <div class="collage-item">
+                        <img src="assets/images/1.png?v=2.2" alt="Search">
+                    </div>
+                    <div class="collage-item">
+                        <img src="assets/images/2.png" alt="Items">
+                    </div>
+                    <div class="collage-item">
+                        <img src="assets/images/3.png" alt="Lost Items">
+                    </div>
+                    <div class="collage-item">
+                        <img src="assets/images/4.png" alt="Found Items">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer style="padding: 3rem 5%; text-align: center; border-top: 1px solid #eee; color: #666; background: #fff;">
+        <div style="margin-bottom: 1.5rem;">
+            <a href="https://www.instagram.com/reel/DXbi5__CMul/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" target="_blank" style="color: #bc1888; font-size: 1.8rem; transition: transform 0.3s; display: inline-block;">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <p style="margin-top: 0.5rem; font-weight: 600;">Follow our updates</p>
+        </div>
+        <p>&copy; 2026 FindIt Lost & Found. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js?v=2.2"></script>
+</body>
+
+</html>

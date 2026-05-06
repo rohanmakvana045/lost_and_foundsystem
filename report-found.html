@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=report-found.php">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <script>window.location.href = 'report-found.php';</script>
+    <p>Redirecting to <a href="report-found.php">Report Found</a>...</p>
+</body>
+</html>
+
+    <main class="form-container">
+        <div class="card" style="border-top: 4px solid var(--success);">
+            <div class="text-center mb-2">
+                <img src="assets/images/4.png" alt="Found Item" style="width: 100%; max-width: 400px; height: auto; object-fit: contain;">
+            </div>
+            <h2 class="text-center mb-1">Report Found Item</h2>
+            <p class="text-center mb-2" style="color: var(--text-light);">Thank you for helping! Please describe what you found.</p>
+
+            <form id="reportFoundForm">
+                <div class="form-group">
+                    <label for="foundItemName">Item Name</label>
+                    <input type="text" id="foundItemName" class="form-control" placeholder="e.g. Apple AirPods Pro" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foundItemDesc">Description</label>
+                    <textarea id="foundItemDesc" class="form-control" placeholder="Provide details. Don't reveal EVERYTHING so the real owner can verify." required></textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 1rem;">
+                    <div style="flex: 1;">
+                        <label for="locationFound">Location Found</label>
+                        <input type="text" id="locationFound" class="form-control" placeholder="e.g. Cafeteria Table 4" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="dateFound">Date Found</label>
+                        <input type="date" id="dateFound" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foundItemDropoff">Where did you leave it?</label>
+                    <select id="foundItemDropoff" class="form-control" required>
+                        <option value="">-- Select Drop-off Location --</option>
+                        <option value="security">Main Security Desk</option>
+                        <option value="library">Library Front Desk</option>
+                        <option value="kept">I have it with me</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="foundItemImage">Upload Image (Highly Recommended)</label>
+                    <input type="file" id="foundItemImage" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-2">Submit Report</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FindIt Lost & Found. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

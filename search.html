@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=search.php">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <script>window.location.href = 'search.php';</script>
+    <p>Redirecting to <a href="search.php">Search</a>...</p>
+</body>
+</html>
+<body>
+    <nav class="navbar">
+        <div class="nav-left" style="display:flex; align-items:center; gap:16px;">
+            <a href="index.html" class="brand"><img src="assets/images/logo.png" alt="FindIt Logo" style="height:40px; width:auto;"/></a>
+            <ul class="nav-links" id="navLinks" style="display:flex; gap:12px; align-items:center; margin:0; padding:0; list-style:none;">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html" class="active">Search Items</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
+            </ul>
+        </div>
+        <div class="nav-right" style="display:flex; align-items:center; gap:12px;">
+            <img src="assets/images/5.png" alt="User Avatar" class="nav-avatar" style="width:40px;height:40px;border-radius:50%;object-fit:cover;"/>
+            <a href="logout.php" class="btn btn-secondary" style="padding:0.3rem 1rem;">Logout</a>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="mb-2">
+            <h2>Search Database</h2>
+            <p style="color: var(--text-light);">Browse through reported lost and found items.</p>
+        </div>
+
+        <div class="search-bar-container">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search for keys, phones, bags...">
+            <select class="form-control" style="max-width: 200px;">
+                <option value="all">All Status</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+            </select>
+            <button class="btn btn-primary" style="min-width: 120px;">Filter</button>
+        </div>
+
+        <div class="items-grid">
+            <div class="card item-card">
+                <div class="item-img" style="background-image: linear-gradient(45deg, #e6f2ff, #b3d7ff);"></div>
+                <div class="item-details">
+                    <span class="badge lost mb-1">Lost</span>
+                    <h3>Keys with Red Lanyard</h3>
+                    <p class="item-meta">Reported Oct 24 • Physics Building</p>
+                    <p style="color: var(--text-light); flex: 1;">Toyota car key and 2 house keys on a red campus lanyard.</p>
+                    <a href="#" class="btn btn-secondary btn-block mt-1">View Details</a>
+                </div>
+            </div>
+
+            <div class="card item-card">
+                <div class="item-img" style="background-image: linear-gradient(45deg, #d4edda, #c3e6cb);"></div>
+                <div class="item-details">
+                    <span class="badge found mb-1">Found</span>
+                    <h3>MacBook Air 13"</h3>
+                    <p class="item-meta">Reported Oct 23 • Main Library Desk</p>
+                    <p style="color: var(--text-light); flex: 1;">Silver MacBook with a dog sticker on the back. Dropped off at security.</p>
+                    <a href="#" class="btn btn-secondary btn-block mt-1">View Details</a>
+                </div>
+            </div>
+
+            <div class="card item-card">
+                <div class="item-img" style="background-image: linear-gradient(45deg, #e6f2ff, #b3d7ff);"></div>
+                <div class="item-details">
+                    <span class="badge lost mb-1">Lost</span>
+                    <h3>Black Leather Wallet</h3>
+                    <p class="item-meta">Reported Oct 22 • Cafeteria</p>
+                    <p style="color: var(--text-light); flex: 1;">Contains student ID (Initials: A.J.) and some cash. If found, please contact me.</p>
+                    <a href="#" class="btn btn-secondary btn-block mt-1">View Details</a>
+                </div>
+            </div>
+
+            <div class="card item-card">
+                <div class="item-img" style="background-image: linear-gradient(45deg, #d4edda, #c3e6cb);"></div>
+                <div class="item-details">
+                    <span class="badge found mb-1">Found</span>
+                    <h3>Sony Headphones</h3>
+                    <p class="item-meta">Reported Oct 21 • Room 402, Engineering</p>
+                    <p style="color: var(--text-light); flex: 1;">Black over-ear headphones found on the back row. Handed to Professor Smith.</p>
+                    <a href="#" class="btn btn-secondary btn-block mt-1">View Details</a>
+                </div>
+            </div>
+        </div>
+        
+        <div id="emptyState" class="text-center" style="display:none; padding: 3rem;">
+            <img src="assets/images/image6.png" alt="No results" style="width: 100%; max-width: 500px; height: auto; margin-bottom: 1rem;">
+            <p style="color: var(--text-light); margin-top: 1rem;">No items found matching your search.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FindIt Lost & Found. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

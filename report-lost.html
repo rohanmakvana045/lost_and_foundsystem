@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=report-lost.php">
+    <title>Redirecting...</title>
+</head>
+<body>
+    <script>window.location.href = 'report-lost.php';</script>
+    <p>Redirecting to <a href="report-lost.php">Report Lost</a>...</p>
+</body>
+</html>
+
+    <main class="form-container">
+        <div class="card">
+            <div class="text-center mb-2">
+                <img src="assets/images/3.png" alt="Lost Item" style="width: 100%; max-width: 400px; height: auto; object-fit: contain;">
+            </div>
+            <h2 class="text-center mb-1">Report Lost Item</h2>
+            <p class="text-center mb-2" style="color: var(--text-light);">Provide as much detail as possible to help us find a match.</p>
+
+            <form id="reportLostForm">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" class="form-control" placeholder="e.g. Blue Hydro Flask" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="itemDesc">Description</label>
+                    <textarea id="itemDesc" class="form-control" placeholder="Provide details like color, brand, distinct marks..." required></textarea>
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 1rem;">
+                    <div style="flex: 1;">
+                        <label for="locationLost">Location Lost</label>
+                        <input type="text" id="locationLost" class="form-control" placeholder="e.g. Science Library" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="dateLost">Date Lost</label>
+                        <input type="date" id="dateLost" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemImage">Upload Reference Image (Optional)</label>
+                    <input type="file" id="itemImage" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-2">Submit Report</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FindIt Lost & Found. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
